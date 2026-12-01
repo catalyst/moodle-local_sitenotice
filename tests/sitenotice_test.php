@@ -280,7 +280,8 @@ final class sitenotice_test extends \advanced_testcase {
 
         $formdata = new \stdClass();
         $formdata->title = "Course Notice 1";
-        $formdata->content = "Course Notice 1 <a href=\"www.examplecourse1.com\">Link Course 1</a> <a href=\"www.examplecourse2.com\">Link Course 2</a>";
+        $formdata->content = 'Course Notice 1 <a href="www.examplecourse1.com">Link Course 1</a> '
+            . '<a href="www.examplecourse2.com">Link Course 2</a>';
 
         // Create a course with completion enabled.
         $course = $this->getDataGenerator()->create_course(['enablecompletion' => 1]);
@@ -450,7 +451,7 @@ final class sitenotice_test extends \advanced_testcase {
      *
      * @return array
      */
-    public function generic_provider(): array {
+    public static function generic_provider(): array {
         return [
             'formdata' => [
                 [
@@ -486,7 +487,7 @@ final class sitenotice_test extends \advanced_testcase {
      *
      * @return array
      */
-    public function create_notices_provider(): array {
+    public static function create_notices_provider(): array {
         return [
             'one basic notice with deletion not allowed' => [
                 'formdata' => [
@@ -556,7 +557,11 @@ final class sitenotice_test extends \advanced_testcase {
                     'titles' => ['Notice 1', 'Notice 2', 'Notice 3'],
                     'linkcounts' => [2, 2, 2],
                     'linktexts' => [['Link 1', 'Link 2'], ['Link 1', 'Link 4'], ['Link 1', 'Link 4']],
-                    'linkurls' => [['www.example1.com', 'www.example2.com'], ['www.example1.com', 'www.example2.com'], ['www.example1.com', 'www.example2.com']],
+                    'linkurls' => [
+                        ['www.example1.com', 'www.example2.com'],
+                        ['www.example1.com', 'www.example2.com'],
+                        ['www.example1.com', 'www.example2.com'],
+                    ],
                 ],
             ],
             'two basic notices and one notice with expiry in the past' => [
