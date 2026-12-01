@@ -29,17 +29,16 @@ require_once("$CFG->libdir/externallib.php");
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class local_sitenotice_external extends external_api {
-
     /**
      * Parameters.
      *
      * @return \external_function_parameters
      */
     public static function dismiss_notice_parameters(): external_function_parameters {
-        return new external_function_parameters (
-            array(
+        return new external_function_parameters(
+            [
                 'noticeid' => new external_value(PARAM_INT, 'notice id', VALUE_REQUIRED),
-            )
+            ]
         );
     }
 
@@ -50,8 +49,10 @@ class local_sitenotice_external extends external_api {
      * @return array
      */
     public static function dismiss_notice(int $noticeid): array {
-        $params = self::validate_parameters(self::dismiss_notice_parameters(),
-            array('noticeid' => $noticeid));
+        $params = self::validate_parameters(
+            self::dismiss_notice_parameters(),
+            ['noticeid' => $noticeid]
+        );
 
         $result = [
             'status' => 0,
@@ -72,10 +73,10 @@ class local_sitenotice_external extends external_api {
      */
     public static function dismiss_notice_returns(): external_single_structure {
         return new external_single_structure(
-            array(
+            [
                 'status' => new external_value(PARAM_BOOL, 'status: true if success', VALUE_DEFAULT, "0"),
                 'redirecturl' => new external_value(PARAM_TEXT, 'redirect url', VALUE_DEFAULT, ""),
-            )
+            ]
         );
     }
 
@@ -85,10 +86,10 @@ class local_sitenotice_external extends external_api {
      * @return \external_function_parameters
      */
     public static function acknowledge_notice_parameters(): external_function_parameters {
-        return new external_function_parameters (
-            array(
+        return new external_function_parameters(
+            [
                 'noticeid' => new external_value(PARAM_INT, 'notice id', VALUE_REQUIRED),
-            )
+            ]
         );
     }
 
@@ -99,8 +100,10 @@ class local_sitenotice_external extends external_api {
      * @return array
      */
     public static function acknowledge_notice(int $noticeid): array {
-        $params = self::validate_parameters(self::acknowledge_notice_parameters(),
-            array('noticeid' => $noticeid));
+        $params = self::validate_parameters(
+            self::acknowledge_notice_parameters(),
+            ['noticeid' => $noticeid]
+        );
 
         $result = [
             'status' => 0,
@@ -121,10 +124,10 @@ class local_sitenotice_external extends external_api {
      */
     public static function acknowledge_notice_returns(): external_single_structure {
         return new external_single_structure(
-            array(
+            [
                 'status' => new external_value(PARAM_BOOL, 'status: true if success', VALUE_DEFAULT, "0"),
                 'redirecturl' => new external_value(PARAM_TEXT, 'redirect url', VALUE_DEFAULT, ""),
-            )
+            ]
         );
     }
 
@@ -133,10 +136,10 @@ class local_sitenotice_external extends external_api {
      * @return \external_function_parameters
      */
     public static function track_link_parameters(): external_function_parameters {
-        return new external_function_parameters (
-            array(
+        return new external_function_parameters(
+            [
                 'linkid' => new external_value(PARAM_INT, 'link id', VALUE_REQUIRED),
-            )
+            ]
         );
     }
 
@@ -147,7 +150,7 @@ class local_sitenotice_external extends external_api {
      * @return array
      */
     public static function track_link(int $linkid): array {
-        $params = self::validate_parameters(self::track_link_parameters(), array('linkid' => $linkid));
+        $params = self::validate_parameters(self::track_link_parameters(), ['linkid' => $linkid]);
         return helper::track_link($params['linkid']);
     }
 
@@ -158,10 +161,10 @@ class local_sitenotice_external extends external_api {
      */
     public static function track_link_returns(): external_single_structure {
         return new external_single_structure(
-            array(
+            [
                 'status' => new external_value(PARAM_BOOL, 'status: true if success', VALUE_DEFAULT, "0"),
                 'redirecturl' => new external_value(PARAM_TEXT, 'redirect url', VALUE_DEFAULT, ""),
-            )
+            ]
         );
     }
 
@@ -185,7 +188,7 @@ class local_sitenotice_external extends external_api {
         $result['status'] = true;
         $result['notices'] = json_encode(
             array_map(
-                function(sitenotice $notice): \stdClass {
+                function (sitenotice $notice): \stdClass {
                     return $notice->to_record();
                 },
                 helper::retrieve_user_notices()
@@ -202,10 +205,10 @@ class local_sitenotice_external extends external_api {
      */
     public static function get_notices_returns(): external_single_structure {
         return new external_single_structure(
-            array(
+            [
                 'status' => new external_value(PARAM_BOOL, 'status: true if success', VALUE_DEFAULT, "0"),
                 'notices' => new external_value(PARAM_RAW, 'json of notices', VALUE_DEFAULT, ""),
-            )
+            ]
         );
     }
 }

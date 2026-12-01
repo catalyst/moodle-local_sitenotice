@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace local_sitenotice\persistent;
+
 use core\persistent;
 
 /**
@@ -26,7 +27,6 @@ use core\persistent;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class noticeview extends persistent {
-
     /** Table name for the persistent. */
     const TABLE = 'local_sitenotice_lastview';
 

@@ -27,12 +27,11 @@ use local_sitenotice\persistent\sitenotice;
  *
  * @covers \local_sitenotice\helper
  */
-class helper_test extends \advanced_testcase {
-
+final class helper_test extends \advanced_testcase {
     /**
      * Test a list of cohorts is built properly.
      */
-    public function test_built_cohort_options() {
+    public function test_built_cohort_options(): void {
         $this->resetAfterTest(true);
 
         $expected = [];
@@ -51,7 +50,7 @@ class helper_test extends \advanced_testcase {
     /**
      * Test that we can have full HTML in a notice content.
      */
-    public function test_can_have_html_in_notice_content() {
+    public function test_can_have_html_in_notice_content(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         set_config('allow_update', 1, 'local_sitenotice');
@@ -87,7 +86,7 @@ class helper_test extends \advanced_testcase {
     /**
      * Test time interval format.
      */
-    public function test_format_interval_time() {
+    public function test_format_interval_time(): void {
         // The interval is 1 day(s) 2 hour(s) 3 minute(s) 4 second(s).
         $timeinterval = 93784;
         $formatedtime = helper::format_interval_time($timeinterval);
@@ -98,7 +97,7 @@ class helper_test extends \advanced_testcase {
     /**
      * Test cohorts options.
      */
-    public function test_cohort_options() {
+    public function test_cohort_options(): void {
         $this->resetAfterTest();
 
         $options = helper::built_cohorts_options();
@@ -112,5 +111,4 @@ class helper_test extends \advanced_testcase {
         $options = helper::built_cohorts_options();
         $this->assertEquals(2, count($options));
     }
-
 }

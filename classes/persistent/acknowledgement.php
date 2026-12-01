@@ -27,7 +27,6 @@ use core\persistent;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class acknowledgement extends persistent {
-
     /** Table name for the persistent. */
     const TABLE = 'local_sitenotice_ack';
 
@@ -88,5 +87,4 @@ class acknowledgement extends persistent {
         global $DB;
         $DB->delete_records(static::TABLE, ['noticeid' => $noticeid]);
     }
-
 }

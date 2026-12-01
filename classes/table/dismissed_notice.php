@@ -59,8 +59,15 @@ class dismissed_notice extends table_sql implements renderable {
      * @param int $page current page.
      * @param int $perpage  number of record per page.
      */
-    public function __construct($uniqueid, \moodle_url $url, int $noticeid, array $filters = [], string $download = '',
-                                int $page = 0, int $perpage = 20) {
+    public function __construct(
+        $uniqueid,
+        \moodle_url $url,
+        int $noticeid,
+        array $filters = [],
+        string $download = '',
+        int $page = 0,
+        int $perpage = 20
+    ) {
         parent::__construct($uniqueid);
 
         $this->set_attribute('class', 'local_sitenotice dismissed_notices');
@@ -86,13 +93,13 @@ class dismissed_notice extends table_sql implements renderable {
      * Table columns and corresponding headers.
      */
     protected function define_table_columns() {
-        $cols = array(
+        $cols = [
             'noticetitle' => get_string('notice:title', 'local_sitenotice'),
             'username' => get_string('username'),
             'firstname' => get_string('firstname'),
             'lastname' => get_string('lastname'),
             'idnumber' => get_string('idnumber'),
-        );
+        ];
 
         if ($this->is_downloading()) {
             $cols['timecreated'] = get_string('report:timecreated_server', 'local_sitenotice');
@@ -137,7 +144,7 @@ class dismissed_notice extends table_sql implements renderable {
             $select = "{$alias}.*";
         }
 
-        list($where, $params) = $this->get_filters_sql_and_params();
+        [$where, $params] = $this->get_filters_sql_and_params();
 
         $sql = "SELECT {$select}
                   FROM {local_sitenotice_ack} {$alias}
@@ -148,7 +155,7 @@ class dismissed_notice extends table_sql implements renderable {
             $sql .= " ORDER BY " . $sqlsort;
         }
 
-        return array($sql, $params);
+        return [$sql, $params];
     }
 
     /**
@@ -164,7 +171,7 @@ class dismissed_notice extends table_sql implements renderable {
             $filter .= " AND {$this->filters->filtersql}";
             $params = array_merge($this->filters->params, $params);
         }
-        return array($filter, $params);
+        return [$filter, $params];
     }
 
     /**
@@ -176,8 +183,8 @@ class dismissed_notice extends table_sql implements renderable {
     public function query_db($pagesize, $useinitialsbar = true) {
         global $DB;
 
-        list($countsql, $countparams) = $this->get_sql_and_params(true);
-        list($sql, $params) = $this->get_sql_and_params();
+        [$countsql, $countparams] = $this->get_sql_and_params(true);
+        [$sql, $params] = $this->get_sql_and_params();
         $total = $DB->count_records_sql($countsql, $countparams);
         $this->pagesize($pagesize, $total);
         if ($this->is_downloading()) {

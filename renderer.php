@@ -16,9 +16,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-use local_sitenotice\table\dismissed_notice;;
-use local_sitenotice\table\acknowledged_notice;;
-use local_sitenotice\table\all_notices;;
+use local_sitenotice\table\dismissed_notice;
+use local_sitenotice\table\acknowledged_notice;
+use local_sitenotice\table\all_notices;
 
 /**
  * Plugin's renderer.
@@ -29,7 +29,6 @@ use local_sitenotice\table\all_notices;;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class local_sitenotice_renderer extends plugin_renderer_base {
-
     /**
      * Render table.
      * @param dismissed_notice $table dismissed notice table

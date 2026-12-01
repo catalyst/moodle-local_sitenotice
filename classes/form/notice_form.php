@@ -30,12 +30,11 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class notice_form extends \core\form\persistent {
-
     /** @var string Persistent class name. */
     protected static $persistentclass = 'local_sitenotice\persistent\sitenotice';
 
     /** @var array Fields to remove from the persistent validation. */
-    protected static $foreignfields = array('perpetual', 'cohorts');
+    protected static $foreignfields = ['perpetual', 'cohorts'];
 
     /**
      * Form definition.
@@ -50,8 +49,13 @@ class notice_form extends \core\form\persistent {
         $mform->setType('title', PARAM_TEXT);
         $mform->addRule('title', get_string('required'), 'required', null, 'client');
 
-        $mform->addElement('editor', 'content',
-            get_string('notice:content', 'local_sitenotice'), [], helper::get_file_editor_options());
+        $mform->addElement(
+            'editor',
+            'content',
+            get_string('notice:content', 'local_sitenotice'),
+            [],
+            helper::get_file_editor_options()
+        );
         $mform->setType('content', PARAM_RAW);
         $mform->addRule('content', get_string('required'), 'required', null, 'client');
 
@@ -79,10 +83,10 @@ class notice_form extends \core\form\persistent {
 
         $mform->setDefault('cohorts', 0);
 
-        $options = array(
+        $options = [
             'multiple' => false,
             'noselectionstring' => 'No',
-        );
+        ];
         $mform->addElement('course', 'reqcourse', get_string('notice:reqcourse', 'local_sitenotice'), $options);
         $mform->setType('reqcourse', PARAM_INT);
         $mform->addHelpButton('reqcourse', 'notice:reqcourse', 'local_sitenotice');
@@ -104,7 +108,7 @@ class notice_form extends \core\form\persistent {
         $mform->addElement('selectyesno', 'enabled', get_string('notice:enable', 'local_sitenotice'));
         $mform->setDefault('enabled', 1);
 
-        $buttonarray = array();
+        $buttonarray = [];
 
         $buttonarray[] = $mform->createElement('submit', 'submitbutton', get_string('savechanges'));
         $buttonarray[] = $mform->createElement('cancel');

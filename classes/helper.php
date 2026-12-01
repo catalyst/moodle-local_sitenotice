@@ -24,8 +24,8 @@ use local_sitenotice\persistent\noticeview;
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot.'/cohort/lib.php');
-require_once($CFG->dirroot.'/lib/completionlib.php');
+require_once($CFG->dirroot . '/cohort/lib.php');
+require_once($CFG->dirroot . '/lib/completionlib.php');
 
 /**
  * Helper class to create, retrieve, manage notices
@@ -36,7 +36,6 @@ require_once($CFG->dirroot.'/lib/completionlib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class helper {
-
     /**
      * Perform all required manipulations with content.
      *
@@ -47,7 +46,8 @@ class helper {
         $content = file_save_draft_area_files(
             $draftitemid,
             \context_system::instance()->id,
-            'local_sitenotice', 'content',
+            'local_sitenotice',
+            'content',
             $sitenotice->get('id'),
             self::get_file_editor_options(),
             $sitenotice->get('content')
@@ -75,11 +75,11 @@ class helper {
         sitenotice::update_notice_content($sitenotice, $sitenotice->get('content'));
 
         // Log created event.
-        $params = array(
+        $params = [
             'context' => \context_system::instance(),
             'objectid' => $sitenotice->get('id'),
             'relateduserid' => $sitenotice->get('usermodified'),
-        );
+        ];
         $event = \local_sitenotice\event\sitenotice_created::create($params);
         $event->trigger();
     }
@@ -106,11 +106,11 @@ class helper {
         sitenotice::update_notice_content($sitenotice, $sitenotice->get('content'));
 
         // Log updated event.
-        $params = array(
+        $params = [
             'context' => \context_system::instance(),
             'objectid' => $sitenotice->get('id'),
             'relateduserid' => $sitenotice->get('usermodified'),
-        );
+        ];
         $event = \local_sitenotice\event\sitenotice_updated::create($params);
         $event->trigger();
     }
@@ -137,8 +137,14 @@ class helper {
      */
     private static function update_hyperlinks(sitenotice $notice, string $content): string {
         // Replace file URLs before processing.
-        $content = file_rewrite_pluginfile_urls($content, 'pluginfile.php',
-            \context_system::instance()->id, 'local_sitenotice', 'content', $notice->get('id'));
+        $content = file_rewrite_pluginfile_urls(
+            $content,
+            'pluginfile.php',
+            \context_system::instance()->id,
+            'local_sitenotice',
+            'content',
+            $notice->get('id')
+        );
 
         // Extract hyperlinks from the content of the notice, which is then used for link clicked tracking.
         $dom = new \DOMDocument();
@@ -187,11 +193,11 @@ class helper {
             $notice->update();
 
             // Log reset event.
-            $params = array(
+            $params = [
                 'context' => \context_system::instance(),
                 'objectid' => $notice->get('id'),
                 'relateduserid' => $notice->get('usermodified'),
-            );
+            ];
             $event = \local_sitenotice\event\sitenotice_reset::create($params);
             $event->trigger();
         } catch (\Exception $e) {
@@ -212,11 +218,11 @@ class helper {
             $notice->update();
 
             // Log enabled event.
-            $params = array(
+            $params = [
                 'context' => \context_system::instance(),
                 'objectid' => $notice->get('id'),
                 'relateduserid' => $notice->get('usermodified'),
-            );
+            ];
             $event = \local_sitenotice\event\sitenotice_updated::create($params);
             $event->trigger();
         } catch (\Exception $e) {
@@ -237,11 +243,11 @@ class helper {
             $notice->update();
 
             // Log disable event.
-            $params = array(
+            $params = [
                 'context' => \context_system::instance(),
                 'objectid' => $notice->get('id'),
                 'relateduserid' => $notice->get('usermodified'),
-            );
+            ];
             $event = \local_sitenotice\event\sitenotice_updated::create($params);
             $event->trigger();
         } catch (\Exception $e) {
@@ -263,11 +269,11 @@ class helper {
 
         $oldid = $notice->get('id');
         $notice->delete();
-        $params = array(
+        $params = [
             'context' => \context_system::instance(),
             'objectid' => $oldid,
             'relateduserid' => $notice->get('usermodified'),
-        );
+        ];
         $event = \local_sitenotice\event\sitenotice_deleted::create($params);
         $event->trigger();
 
@@ -350,7 +356,8 @@ class helper {
                 // The previous action is 'dismiss', so still require acknowledgement.
                 || ($dissmised && $notice->get('reqack') == true)
                 // The action is 'dismiss' and forced to be logged out, still show it (admins are special).
-                || ($dissmised && $notice->get('forcelogout') == true) && !is_siteadmin()) {
+                || ($dissmised && $notice->get('forcelogout') == true) && !is_siteadmin()
+            ) {
                 unset($USER->viewednotices[$noticeid]);
             }
         }
@@ -469,18 +476,18 @@ class helper {
 
         $userid = $USER->id;
 
-        $result = array();
+        $result = [];
         // Check if require acknowledgement.
         if ($notice->get('reqack')) {
             // Record dismiss action.
             self::create_new_acknowledge_record($notice, acknowledgement::ACTION_DISMISSED);
 
             // Log dismissed event.
-            $params = array(
+            $params = [
                 'context' => \context_system::instance(),
                 'objectid' => $notice->get('id'),
                 'relateduserid' => $userid,
-            );
+            ];
             $event = \local_sitenotice\event\sitenotice_dismissed::create($params);
             $event->trigger();
         }
@@ -519,11 +526,11 @@ class helper {
             // Mark notice as viewed.
             self::add_to_viewed_notices($notice, acknowledgement::ACTION_ACKNOWLEDGED);
             // Log acknowledged event.
-            $params = array(
+            $params = [
                 'context' => \context_system::instance(),
                 'objectid' => $notice->get('id'),
                 'relateduserid' => $persistent->get('usermodified'),
-            );
+            ];
             $event = \local_sitenotice\event\sitenotice_acknowledged::create($params);
             $event->trigger();
         } else {
@@ -552,7 +559,7 @@ class helper {
         $persistent = new linkhistory(0, $data);
         $persistent->create();
 
-        $result = array();
+        $result = [];
         $result['status'] = true;
         return $result;
     }
@@ -615,7 +622,7 @@ class helper {
             return get_string('booleanformat:false', 'local_sitenotice');
         }
 
-        $course = $DB->get_record('course', array('id' => $courseid));
+        $course = $DB->get_record('course', ['id' => $courseid]);
         if ($course) {
             return $course->fullname;
         } else {
@@ -656,7 +663,8 @@ class helper {
             // The reset interval has been past.
             || (($notice->resetinterval > 0) && ($latestview->timemodified + $notice->resetinterval < time()))
             // The previous action is 'dismiss', so still require acknowledgement.
-            || ($latestview->action == acknowledgement::ACTION_DISMISSED && $notice->reqack == true)) {
+            || ($latestview->action == acknowledgement::ACTION_DISMISSED && $notice->reqack == true)
+        ) {
             return false;
         }
         $USER->viewednotices[$notice->id] = ['timeviewed' => $latestview->timemodified, 'action' => $latestview->action];

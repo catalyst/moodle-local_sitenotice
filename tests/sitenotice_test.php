@@ -28,8 +28,7 @@ use local_sitenotice\persistent\linkhistory;
  * @copyright  Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class sitenotice_test extends \advanced_testcase {
-
+final class sitenotice_test extends \advanced_testcase {
     /**
      * Initial set up.
      */
@@ -49,7 +48,7 @@ class sitenotice_test extends \advanced_testcase {
      * @param bool $cleanup Whether or not to clean up extra link data after notice deletion
      * @param array $expected Array of expected testcase results
      */
-    public function test_create_notices(array $formdata, bool $allowdeletion, bool $cleanup, array $expected) {
+    public function test_create_notices(array $formdata, bool $allowdeletion, bool $cleanup, array $expected): void {
         $this->setAdminUser();
         set_config('allow_delete', $allowdeletion, 'local_sitenotice');
         set_config('cleanup_deleted_notice', $cleanup, 'local_sitenotice');
@@ -88,10 +87,10 @@ class sitenotice_test extends \advanced_testcase {
      *
      * @covers \local_sitenotice\helper::reset_notice
      *
-     * @dataProvider generic_provider()
+     * @dataProvider generic_provider
      * @param array $formdata Array of form data to create notices
      */
-    public function test_reset_notices(array $formdata) {
+    public function test_reset_notices(array $formdata): void {
         $this->setAdminUser();
 
         foreach ($formdata as $data) {
@@ -124,10 +123,10 @@ class sitenotice_test extends \advanced_testcase {
      * @covers \local_sitenotice\helper::enable_notice
      * @covers \local_sitenotice\helper::disable_notice
      *
-     * @dataProvider generic_provider()
+     * @dataProvider generic_provider
      * @param array $formdata Array of form data to create notices
      */
-    public function test_enable_notices(array $formdata) {
+    public function test_enable_notices(array $formdata): void {
         $this->setAdminUser();
 
         foreach ($formdata as $data) {
@@ -164,10 +163,10 @@ class sitenotice_test extends \advanced_testcase {
      * @covers \local_sitenotice\helper::acknowledge_notice
      * @covers \local_sitenotice\helper::reset_notice
      *
-     * @dataProvider generic_provider()
+     * @dataProvider generic_provider
      * @param array $formdata Data to test on.
      */
-    public function test_user_notice($formdata) {
+    public function test_user_notice($formdata): void {
         global $USER;
 
         $this->setAdminUser();
@@ -239,10 +238,10 @@ class sitenotice_test extends \advanced_testcase {
      *
      * @covers \local_sitenotice\helper::track_link
      *
-     * @dataProvider generic_provider()
+     * @dataProvider generic_provider
      * @param array $formdata Data to test on.
      */
-    public function test_user_hlink_interact($formdata) {
+    public function test_user_hlink_interact($formdata): void {
         $this->setAdminUser();
         foreach ($formdata as $data) {
             if (property_exists($data, 'cohorts')) {
@@ -275,16 +274,17 @@ class sitenotice_test extends \advanced_testcase {
      *
      * @covers \local_sitenotice\helper::retrieve_user_notices
      */
-    public function test_user_required_completion() {
+    public function test_user_required_completion(): void {
         global $DB;
         $this->setAdminUser();
 
         $formdata = new \stdClass();
         $formdata->title = "Course Notice 1";
-        $formdata->content = "Course Notice 1 <a href=\"www.examplecourse1.com\">Link Course 1</a> <a href=\"www.examplecourse2.com\">Link Course 2</a>";
+        $formdata->content = 'Course Notice 1 <a href="www.examplecourse1.com">Link Course 1</a> '
+            . '<a href="www.examplecourse2.com">Link Course 2</a>';
 
         // Create a course with completion enabled.
-        $course = $this->getDataGenerator()->create_course(array('enablecompletion' => 1));
+        $course = $this->getDataGenerator()->create_course(['enablecompletion' => 1]);
 
         // Finish creating the notice.
         $formdata->reqcourse = $course->id;
@@ -292,14 +292,20 @@ class sitenotice_test extends \advanced_testcase {
 
         // Enrol a user in the course.
         $user = $this->getDataGenerator()->create_user();
-        $studentrole = $DB->get_record('role', array('shortname' => 'student'));
+        $studentrole = $DB->get_record('role', ['shortname' => 'student']);
         $this->getDataGenerator()->enrol_user($user->id, $course->id, $studentrole->id);
 
         // Add two activities that use completion.
-        $assign = $this->getDataGenerator()->create_module('assign', array('course' => $course->id),
-            array('completion' => 1));
-        $data = $this->getDataGenerator()->create_module('data', array('course' => $course->id),
-            array('completion' => 1));
+        $assign = $this->getDataGenerator()->create_module(
+            'assign',
+            ['course' => $course->id],
+            ['completion' => 1]
+        );
+        $data = $this->getDataGenerator()->create_module(
+            'data',
+            ['course' => $course->id],
+            ['completion' => 1]
+        );
 
         // Now retrieve all the user notices.
         $this->setUser($user);
@@ -319,7 +325,7 @@ class sitenotice_test extends \advanced_testcase {
         $this->assertEquals(1, count($usernotices));
 
         // Now, mark the course as completed.
-        $ccompletion = new \completion_completion(array('course' => $course->id, 'userid' => $user->id));
+        $ccompletion = new \completion_completion(['course' => $course->id, 'userid' => $user->id]);
         $ccompletion->mark_complete();
 
         // Now retrieve all the user notices.
@@ -333,7 +339,7 @@ class sitenotice_test extends \advanced_testcase {
      *
      * @covers \local_sitenotice\helper::retrieve_user_notices
      */
-    public function test_retrieve_user_notices_when_dismissed_one_that_requires_acknowledgement() {
+    public function test_retrieve_user_notices_when_dismissed_one_that_requires_acknowledgement(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
 
@@ -362,7 +368,7 @@ class sitenotice_test extends \advanced_testcase {
      *
      * @covers \local_sitenotice\helper::retrieve_user_notices
      */
-    public function test_retrieve_user_notices_when_dismiss_and_then_acknowledged() {
+    public function test_retrieve_user_notices_when_dismiss_and_then_acknowledged(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
 
@@ -401,7 +407,7 @@ class sitenotice_test extends \advanced_testcase {
      *
      * @covers \local_sitenotice\helper::retrieve_user_notices
      */
-    public function test_retrieve_user_notices_when_force_logout() {
+    public function test_retrieve_user_notices_when_force_logout(): void {
         global $USER;
 
         $this->resetAfterTest();
@@ -445,7 +451,7 @@ class sitenotice_test extends \advanced_testcase {
      *
      * @return array
      */
-    public function generic_provider(): array {
+    public static function generic_provider(): array {
         return [
             'formdata' => [
                 [
@@ -481,7 +487,7 @@ class sitenotice_test extends \advanced_testcase {
      *
      * @return array
      */
-    public function create_notices_provider(): array {
+    public static function create_notices_provider(): array {
         return [
             'one basic notice with deletion not allowed' => [
                 'formdata' => [
@@ -551,7 +557,11 @@ class sitenotice_test extends \advanced_testcase {
                     'titles' => ['Notice 1', 'Notice 2', 'Notice 3'],
                     'linkcounts' => [2, 2, 2],
                     'linktexts' => [['Link 1', 'Link 2'], ['Link 1', 'Link 4'], ['Link 1', 'Link 4']],
-                    'linkurls' => [['www.example1.com', 'www.example2.com'], ['www.example1.com', 'www.example2.com'], ['www.example1.com', 'www.example2.com']],
+                    'linkurls' => [
+                        ['www.example1.com', 'www.example2.com'],
+                        ['www.example1.com', 'www.example2.com'],
+                        ['www.example1.com', 'www.example2.com'],
+                    ],
                 ],
             ],
             'two basic notices and one notice with expiry in the past' => [

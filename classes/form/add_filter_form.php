@@ -19,7 +19,7 @@ namespace local_sitenotice\form;
 use moodleform;
 
 defined('MOODLE_INTERNAL') || die();
-require_once($CFG->libdir.'/formslib.php');
+require_once($CFG->libdir . '/formslib.php');
 
 /**
  * Form to add filter to the report
@@ -30,7 +30,6 @@ require_once($CFG->libdir.'/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class add_filter_form extends moodleform {
-
     /**
      * Form definition.
      */

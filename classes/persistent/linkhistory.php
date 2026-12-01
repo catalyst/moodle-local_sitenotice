@@ -27,7 +27,6 @@ use core\persistent;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class linkhistory extends persistent {
-
     /** Table name for the persistent. */
     const TABLE = 'local_sitenotice_hlinks_his';
 
@@ -56,7 +55,7 @@ class linkhistory extends persistent {
     public static function delete_link_history(array $linkids) {
         global $DB;
         if (!empty($linkids)) {
-            list($linkidssql, $param) = $DB->get_in_or_equal($linkids, SQL_PARAMS_NAMED);
+            [$linkidssql, $param] = $DB->get_in_or_equal($linkids, SQL_PARAMS_NAMED);
             $DB->delete_records_select(static::TABLE, " hlinkid $linkidssql", $param);
         }
     }

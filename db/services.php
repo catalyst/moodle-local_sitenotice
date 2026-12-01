@@ -21,10 +21,11 @@
  * @copyright  Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 
-$functions = array(
-    'local_sitenotice_dismiss' => array(
+$functions = [
+    'local_sitenotice_dismiss' => [
         'classname' => 'local_sitenotice_external',
         'methodname' => 'dismiss_notice',
         'classpath' => 'local/sitenotice/classes/external.php',
@@ -32,9 +33,9 @@ $functions = array(
         'type' => 'write',
         'loginrequired' => true,
         'ajax' => true,
-    ),
+    ],
 
-    'local_sitenotice_acknowledge' => array(
+    'local_sitenotice_acknowledge' => [
         'classname' => 'local_sitenotice_external',
         'methodname' => 'acknowledge_notice',
         'classpath' => 'local/sitenotice/classes/external.php',
@@ -42,9 +43,9 @@ $functions = array(
         'type' => 'write',
         'loginrequired' => true,
         'ajax' => true,
-    ),
+    ],
 
-    'local_sitenotice_tracklink' => array(
+    'local_sitenotice_tracklink' => [
         'classname' => 'local_sitenotice_external',
         'methodname' => 'track_link',
         'classpath' => 'local/sitenotice/classes/external.php',
@@ -52,9 +53,9 @@ $functions = array(
         'type' => 'write',
         'loginrequired' => true,
         'ajax' => true,
-    ),
+    ],
 
-    'local_sitenotice_getnotices' => array(
+    'local_sitenotice_getnotices' => [
         'classname' => 'local_sitenotice_external',
         'methodname' => 'get_notices',
         'classpath' => 'local/sitenotice/classes/external.php',
@@ -62,5 +63,5 @@ $functions = array(
         'type' => 'write',
         'loginrequired' => true,
         'ajax' => true,
-    ),
-);
+    ],
+];
