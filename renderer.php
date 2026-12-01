@@ -17,11 +17,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 use local_sitenotice\table\dismissed_notice;
-;
 use local_sitenotice\table\acknowledged_notice;
-;
 use local_sitenotice\table\all_notices;
-;
 
 /**
  * Plugin's renderer.
