@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once(__DIR__.'/../../../config.php');
+require_once(__DIR__ . '/../../../config.php');
 
 use local_sitenotice\helper;
 use local_sitenotice\report_filter;
@@ -56,10 +56,17 @@ if (empty($notice)) {
 } else {
     // Get current filter for the report.
     $filter = new report_filter($thispage, dismissed_notice::TABLE_ALIAS);
-    list($filtersql, $params) = $filter->get_sql_filter();
+    [$filtersql, $params] = $filter->get_sql_filter();
 
-    $table = new dismissed_notice('dismissed_notice_table', $thispage, $notice->id, ['filtersql' => $filtersql, 'params' => $params],
-        $download, $page, 20);
+    $table = new dismissed_notice(
+        'dismissed_notice_table',
+        $thispage,
+        $notice->id,
+        ['filtersql' => $filtersql, 'params' => $params],
+        $download,
+        $page,
+        20
+    );
     if ($table->is_downloading()) {
         \core\session\manager::write_close();
         echo $output->render($table);

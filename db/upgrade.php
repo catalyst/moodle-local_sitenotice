@@ -34,9 +34,7 @@ function xmldb_local_sitenotice_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2021021300) {
-
         if (!$dbman->field_exists('local_sitenotice', 'reqcourse')) {
-
             $table = new xmldb_table('local_sitenotice');
             $field = new xmldb_field('reqcourse', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
             $dbman->add_field($table, $field);
@@ -46,16 +44,13 @@ function xmldb_local_sitenotice_upgrade($oldversion) {
     }
 
     if ($oldversion < 2022061300) {
-
         if (!$dbman->field_exists('local_sitenotice', 'timestart')) {
-
             $table = new xmldb_table('local_sitenotice');
             $field = new xmldb_field('timestart', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
             $dbman->add_field($table, $field);
         }
 
         if (!$dbman->field_exists('local_sitenotice', 'timeend')) {
-
             $table = new xmldb_table('local_sitenotice');
             $field = new xmldb_field('timeend', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
             $dbman->add_field($table, $field);
@@ -65,9 +60,7 @@ function xmldb_local_sitenotice_upgrade($oldversion) {
     }
 
     if ($oldversion < 2022062000) {
-
         if (!$dbman->field_exists('local_sitenotice', 'forcelogout')) {
-
             $table = new xmldb_table('local_sitenotice');
             $field = new xmldb_field('forcelogout', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
             $dbman->add_field($table, $field);

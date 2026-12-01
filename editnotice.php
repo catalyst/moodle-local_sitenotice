@@ -26,8 +26,8 @@ use local_sitenotice\form\notice_form;
 use local_sitenotice\helper;
 use local_sitenotice\persistent\sitenotice;
 
-require_once(__DIR__.'/../../config.php');
-require_once($CFG->libdir.'/adminlib.php');
+require_once(__DIR__ . '/../../config.php');
+require_once($CFG->libdir . '/adminlib.php');
 
 admin_externalpage_setup('local_sitenotice_managenotice');
 helper::check_manage_capability();
@@ -42,7 +42,7 @@ $action = optional_param('action', 'create', PARAM_TEXT);
 $managenoticepage = new moodle_url('/local/sitenotice/managenotice.php');
 $thispage = new moodle_url('/local/sitenotice/editnotice.php', ['noticeid' => $noticeid]);
 $PAGE->set_url($thispage);
-$PAGE->requires->js_call_amd('local_sitenotice/notice_form', 'init', array());
+$PAGE->requires->js_call_amd('local_sitenotice/notice_form', 'init', []);
 
 $sitenotice = sitenotice::get_record(['id' => $noticeid]);
 $customdata = [
@@ -118,11 +118,14 @@ switch ($action) {
         if (get_config('local_sitenotice', 'allow_delete')) {
             echo $OUTPUT->header();
             echo $OUTPUT->box_start();
-            $thispage->params(array('sesskey' => sesskey(), 'action' => 'confirmeddelete', 'noticeid' => $noticeid));
+            $thispage->params(['sesskey' => sesskey(), 'action' => 'confirmeddelete', 'noticeid' => $noticeid]);
             $confirmeddelete = new single_button($thispage, get_string('delete'), 'post');
             $cancel = new single_button($managenoticepage, get_string('cancel'), 'get');
-            echo $OUTPUT->confirm(get_string('confirmation:deletenotice', 'local_sitenotice', $sitenotice->get('title')),
-                $confirmeddelete, $cancel);
+            echo $OUTPUT->confirm(
+                get_string('confirmation:deletenotice', 'local_sitenotice', $sitenotice->get('title')),
+                $confirmeddelete,
+                $cancel
+            );
             echo $OUTPUT->box_end();
             echo $OUTPUT->footer();
         } else {

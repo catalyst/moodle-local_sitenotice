@@ -32,11 +32,7 @@ use core_privacy\local\request\writer;
  * @copyright  Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements
-    \core_privacy\local\metadata\provider,
-    \core_privacy\local\request\plugin\provider,
-    \core_privacy\local\request\core_userlist_provider {
-
+class provider implements \core_privacy\local\metadata\provider, \core_privacy\local\request\core_userlist_provider, \core_privacy\local\request\plugin\provider {
     /**
      * Gets contexts for user.
      *
@@ -103,7 +99,6 @@ class provider implements
 
             writer::with_context($context)->export_data($subcontext, $data);
         }
-
     }
 
     /**
@@ -196,7 +191,8 @@ class provider implements
      */
     public static function get_metadata(collection $collection): collection {
         $collection->add_database_table(
-            'local_sitenotice_ack', [
+            'local_sitenotice_ack',
+            [
                 'userid' => 'privacy:metadata:userid',
                 'username' => 'privacy:metadata:username',
                 'firstname' => 'privacy:metadata:firstname',
@@ -207,14 +203,16 @@ class provider implements
         );
 
         $collection->add_database_table(
-            'local_sitenotice_hlinks_his', [
+            'local_sitenotice_hlinks_his',
+            [
                 'userid' => 'privacy:metadata:userid',
             ],
             'privacy:metadata:local_sitenotice_hlinks_his'
         );
 
         $collection->add_database_table(
-            'local_sitenotice_lastview', [
+            'local_sitenotice_lastview',
+            [
                 'userid' => 'privacy:metadata:userid',
             ],
             'privacy:metadata:local_sitenotice_lastview'

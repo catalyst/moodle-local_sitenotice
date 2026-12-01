@@ -27,7 +27,6 @@ use core\persistent;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sitenotice extends persistent {
-
     /** Table name for the persistent. */
     const TABLE = 'local_sitenotice';
 
@@ -46,10 +45,10 @@ class sitenotice extends persistent {
                 'type' => PARAM_RAW,
                 'null' => NULL_NOT_ALLOWED,
             ],
-            'contentformat' => array(
+            'contentformat' => [
                 'type' => PARAM_INT,
                 'default' => FORMAT_HTML,
-            ),
+            ],
             'cohorts' => [
                 'type' => PARAM_RAW,
                 'null' => NULL_NOT_ALLOWED,

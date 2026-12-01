@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 
-$capabilities = array(
+$capabilities = [
 
-    'local/sitenotice:manage' => array(
+    'local/sitenotice:manage' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
-    ),
+    ],
 
-);
+];

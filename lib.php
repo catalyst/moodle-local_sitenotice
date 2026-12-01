@@ -40,7 +40,7 @@ function local_sitenotice_extend_navigation(global_navigation $navigation) {
     try {
         $usernotices = helper::retrieve_user_notices();
         if (!empty($usernotices)) {
-            $PAGE->requires->js_call_amd('local_sitenotice/notice', 'init', array());
+            $PAGE->requires->js_call_amd('local_sitenotice/notice', 'init', []);
         }
     } catch (Exception $exception) {
         debugging($exception->getMessage());
@@ -59,7 +59,7 @@ function local_sitenotice_extend_navigation(global_navigation $navigation) {
  * @param array $options additional options affecting the file serving
  * @return bool false if the file not found, just send the file otherwise and do not return anything
  */
-function local_sitenotice_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options=[]) {
+function local_sitenotice_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
     if ($context->contextlevel != CONTEXT_SYSTEM) {
         return false;
     }
@@ -75,7 +75,7 @@ function local_sitenotice_pluginfile($course, $cm, $context, $filearea, $args, $
     if (!$args) {
         $filepath = '/';
     } else {
-        $filepath = '/'.implode('/', $args).'/';
+        $filepath = '/' . implode('/', $args) . '/';
     }
 
     $fs = get_file_storage();

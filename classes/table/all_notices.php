@@ -34,7 +34,6 @@ require_once($CFG->libdir . '/tablelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class all_notices extends table_sql implements renderable {
-
     /** @var int */
     protected $page;
 
@@ -66,7 +65,7 @@ class all_notices extends table_sql implements renderable {
      * Table columns and corresponding headers.
      */
     protected function define_table_columns() {
-        $cols = array(
+        $cols = [
             'title' => get_string('notice:title', 'local_sitenotice'),
             'resetinterval' => get_string('notice:resetinterval', 'local_sitenotice'),
             'reqack' => get_string('notice:reqack', 'local_sitenotice'),
@@ -78,7 +77,7 @@ class all_notices extends table_sql implements renderable {
             'content' => get_string('notice:content', 'local_sitenotice'),
             'actions' => get_string('actions'),
             'timemodified' => get_string('notice:timemodified', 'local_sitenotice'),
-        );
+        ];
 
         $this->define_columns(array_keys($cols));
         $this->define_headers(array_values($cols));
@@ -299,7 +298,10 @@ class all_notices extends table_sql implements renderable {
      * @return string
      */
     protected function col_content(sitenotice $sitenotice): string {
-        return html_writer::link("#", get_string('view'),
-            ['class' => 'notice-preview', 'data-noticecontent' => $sitenotice->get('content')]);
+        return html_writer::link(
+            "#",
+            get_string('view'),
+            ['class' => 'notice-preview', 'data-noticecontent' => $sitenotice->get('content')]
+        );
     }
 }

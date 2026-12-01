@@ -21,7 +21,7 @@ use local_sitenotice\form\add_filter_form;
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot.'/user/filters/date.php');
+require_once($CFG->dirroot . '/user/filters/date.php');
 
 /**
  * For filtering the notice report
@@ -31,7 +31,6 @@ require_once($CFG->dirroot.'/user/filters/date.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class report_filter {
-
     /**
      * User data.
      * @var \user_filter_date[]
@@ -130,7 +129,7 @@ class report_filter {
             $filters = $SESSION->noticereportfilter;
             foreach ($filters as $fname => $data) {
                 if (isset($this->filterfields[$fname])) {
-                    list($s, $p) = $this->filterfields[$fname]->get_sql_filter(reset($data));
+                    [$s, $p] = $this->filterfields[$fname]->get_sql_filter(reset($data));
                     $filtersql[] = $s;
                     $params = $params + $p;
                 }

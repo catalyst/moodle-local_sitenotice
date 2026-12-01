@@ -24,9 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Site notice';
 $string['cachedef_enabled_notices'] = 'A list of enabled notices';
 $string['cachedef_notice_view'] = 'A list of viewed notices';
+$string['pluginname'] = 'Site notice';
 
 // Settings.
 $string['setting:settings'] = 'Settings';

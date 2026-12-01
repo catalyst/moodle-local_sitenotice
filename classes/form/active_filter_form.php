@@ -19,7 +19,7 @@ namespace local_sitenotice\form;
 use moodleform;
 
 defined('MOODLE_INTERNAL') || die();
-require_once($CFG->libdir.'/formslib.php');
+require_once($CFG->libdir . '/formslib.php');
 
 /**
  * Form to remove active filters
@@ -30,7 +30,6 @@ require_once($CFG->libdir.'/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class active_filter_form extends moodleform {
-
     /**
      * Form definition.
      */
@@ -50,11 +49,11 @@ class active_filter_form extends moodleform {
                 $field = $fields[$fname];
                 foreach ($datas as $i => $data) {
                     $description = $field->get_label($data);
-                    $mform->addElement('checkbox', 'filter['.$fname.']['.$i.']', null, $description);
+                    $mform->addElement('checkbox', 'filter[' . $fname . '][' . $i . ']', null, $description);
                 }
             }
 
-            $objs = array();
+            $objs = [];
             $objs[] = &$mform->createElement('submit', 'removeselected', get_string('removeselected', 'filters'));
             $objs[] = &$mform->createElement('submit', 'removeall', get_string('removeall', 'filters'));
             $mform->addElement('group', 'actfiltergrp', '', $objs, ' ', false);
